@@ -1,0 +1,1234 @@
+/* =========================================================
+   Variáveis de cor (3 cores da marca + neutros de contraste)
+   ========================================================= */
+:root {
+  --cor-escuro: #1f2d3d;
+  --cor-claro: #eef1f4;
+  --cor-destaque: #e2604c;
+
+  /* Neutros para legibilidade e separação sutil */
+  --neutro-branco: #ffffff;
+  --neutro-tinta-destaque: #141a22;
+  --neutro-texto-suave: #414e5d;
+  --neutro-sobre-escuro-suave: #cfd7e0;
+  --neutro-borda: #c6cfd9;
+  --neutro-borda-escuro: rgba(238, 241, 244, 0.28);
+
+  --fonte-titulo: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --fonte-corpo: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --largura-max: 1240px;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset e base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cor-claro);
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-corpo);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--cor-escuro);
+  background-color: var(--cor-claro);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+textarea,
+a {
+  font-family: inherit;
+}
+
+/* Texto acessível apenas para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visível com alto contraste em todos os fundos */
+:focus-visible {
+  outline: 3px solid var(--cor-escuro);
+  outline-offset: 3px;
+}
+
+.secao-agendar :focus-visible {
+  outline-color: var(--cor-claro);
+}
+
+.pagina {
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--cor-claro);
+  color: var(--cor-escuro);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+/* Link de acessibilidade para pular direto ao conteúdo */
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--cor-escuro);
+  color: var(--cor-claro);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.pular-conteudo:focus {
+  left: 1rem;
+}
+
+/* =========================================================
+   Cabeçalho
+   ========================================================= */
+.topo {
+  position: relative;
+  z-index: 20;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--neutro-borda);
+  background-color: var(--cor-claro);
+}
+
+.topo-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--fonte-titulo);
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.marca-ponto {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--cor-destaque);
+}
+
+.navegacao {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s var(--curva);
+}
+
+.nav-link-secundario {
+  display: none;
+}
+
+.nav-link-destaque {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+  font-weight: 700;
+}
+
+.nav-link-destaque:hover {
+  opacity: 0.9;
+}
+
+.nav-link-destaque:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   Botões e links de ação
+   ========================================================= */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.45rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s var(--curva), opacity 0.2s ease;
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+/* Coral com tinta escura neutra garante contraste acima de 4.5:1 */
+.botao-destaque {
+  background-color: var(--cor-destaque);
+  color: var(--neutro-tinta-destaque);
+}
+
+.botao-escuro {
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+}
+
+.botao-largo {
+  width: 100%;
+}
+
+.link-textual {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  border-bottom: 2px solid var(--cor-escuro);
+  padding-bottom: 0.15rem;
+  transition: opacity 0.2s ease, transform 0.2s var(--curva);
+}
+
+.link-textual:hover {
+  opacity: 0.78;
+}
+
+.link-textual:active {
+  transform: scale(0.97);
+}
+
+/* =========================================================
+   1. Hero editorial com foto real em destaque
+   ========================================================= */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.75rem 3.75rem;
+  background-color: var(--cor-claro);
+}
+
+.hero-grade {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-local {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-escuro);
+}
+
+.traco-destaque {
+  display: inline-block;
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background-color: var(--cor-destaque);
+}
+
+.hero-titulo {
+  margin: 0 0 1.2rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.45rem, 11vw, 6.7rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--cor-escuro);
+}
+
+/* Máscara para revelação suave apenas com transform e opacity */
+.linha-mascara {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.linha-texto {
+  display: block;
+  opacity: 0;
+  transform: translate3d(0, 105%, 0);
+  animation: subir-linha 0.85s var(--curva) forwards;
+}
+
+.linha-1 {
+  animation-delay: 0.06s;
+}
+
+.linha-2 {
+  animation-delay: 0.18s;
+}
+
+.hero-frase {
+  margin: 0 0 2rem;
+  max-width: 28ch;
+  font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+  line-height: 1.45;
+  color: var(--neutro-texto-suave);
+}
+
+.hero-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem 1.6rem;
+}
+
+.entrada-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: entrar-suave 0.75s var(--curva) forwards;
+}
+
+.entrada-1 {
+  animation-delay: 0.02s;
+}
+
+.entrada-2 {
+  animation-delay: 0.3s;
+}
+
+.entrada-3 {
+  animation-delay: 0.42s;
+}
+
+/* Foto principal do hero com bloco coral deslocado atrás (padding impede overflow em 360px) */
+.hero-midia {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 340px);
+  margin-inline: auto;
+  padding: 0 14px 14px 14px;
+}
+
+.hero-moldura {
+  position: relative;
+}
+
+.entrada-foto {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  animation: entrar-suave 0.85s var(--curva) 0.16s forwards;
+}
+
+.hero-moldura-fundo {
+  position: absolute;
+  inset: 14px -14px -14px 14px;
+  border-radius: 24px;
+  background-color: var(--cor-destaque);
+  z-index: 0;
+}
+
+.hero-foto-caixa {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 2.5px solid var(--cor-escuro);
+  background-color: var(--cor-escuro);
+}
+
+.hero-foto-caixa img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* Selo firme sobrepondo a borda inferior esquerda da foto */
+.hero-selo {
+  position: absolute;
+  left: -14px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  padding: 0.65rem;
+  border: 2.5px solid var(--cor-escuro);
+  border-radius: 50%;
+  background-color: var(--neutro-branco);
+  text-align: center;
+}
+
+.hero-selo-avulso {
+  position: relative;
+  left: auto;
+  bottom: auto;
+}
+
+.entrada-selo {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  animation: entrar-suave 0.75s var(--curva) 0.36s forwards;
+}
+
+.hero-selo-nota {
+  font-family: var(--fonte-titulo);
+  font-size: 1.95rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--cor-destaque);
+}
+
+.hero-selo-texto {
+  margin-top: 0.22rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--cor-escuro);
+}
+
+@keyframes subir-linha {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes entrar-suave {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================================
+   Faixa tipográfica com movimento sutil na rolagem
+   ========================================================= */
+.faixa-cinetica {
+  overflow: hidden;
+  border-top: 1px solid var(--neutro-borda);
+  border-bottom: 1px solid var(--neutro-borda);
+  padding-block: 1rem;
+  background-color: var(--neutro-branco);
+}
+
+.faixa-trilho {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  width: max-content;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.35rem, 3.8vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--cor-escuro);
+  white-space: nowrap;
+  transform: translate3d(-2%, 0, 0);
+  will-change: transform;
+}
+
+.faixa-separador {
+  color: var(--cor-destaque);
+  font-weight: 800;
+}
+
+/* =========================================================
+   Estrutura editorial das seções
+   ========================================================= */
+.secao {
+  padding-block: 4.25rem;
+}
+
+.grade-editorial {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.rotulo-secao {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--neutro-texto-suave);
+}
+
+.rotulo-sobre-escuro {
+  color: var(--neutro-sobre-escuro-suave);
+}
+
+.titulo-secao {
+  margin: 0 0 1.75rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2rem, 5.2vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--cor-escuro);
+}
+
+.titulo-sobre-escuro {
+  color: var(--cor-claro);
+  margin-bottom: 1rem;
+}
+
+/* Visível por padrão; só oculta inicialmente o que estiver abaixo da dobra via JS */
+.revelar {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s var(--curva), transform 0.65s var(--curva);
+}
+
+.revelar.revelar-oculto {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+/* =========================================================
+   2. Apresentação
+   ========================================================= */
+.apresentacao {
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.apresentacao-texto {
+  margin: 0 0 0.75rem;
+  max-width: 22ch;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 4.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--cor-escuro);
+}
+
+.apresentacao-complemento {
+  margin: 0;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--neutro-texto-suave);
+}
+
+/* =========================================================
+   3. Serviços (apenas nomes em destaque tipográfico)
+   ========================================================= */
+.secao-servicos {
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.lista-servicos {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--neutro-borda);
+}
+
+.item-servico {
+  min-width: 0;
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.link-servico {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  transition: transform 0.22s var(--curva), opacity 0.2s ease;
+}
+
+.servico-nome {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.95rem, 5.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  min-width: 0;
+}
+
+.servico-seta {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  color: var(--cor-destaque);
+  transition: transform 0.22s var(--curva);
+}
+
+.link-servico:hover {
+  transform: translate3d(8px, 0, 0);
+}
+
+.link-servico:hover .servico-seta {
+  transform: translate3d(3px, -3px, 0);
+}
+
+.link-servico:active {
+  transform: scale(0.98);
+  opacity: 0.85;
+}
+
+/* =========================================================
+   4. Galeria assimétrica
+   ========================================================= */
+.secao-galeria {
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.galeria-cabecalho {
+  margin-bottom: 1.75rem;
+}
+
+.galeria-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.galeria-item {
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--neutro-borda);
+  background-color: var(--neutro-branco);
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 4 / 3;
+}
+
+/* =========================================================
+   5. Como chegar (endereço + telefone + horários + fachada)
+   ========================================================= */
+.como-chegar {
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.como-chegar-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+
+.endereco-telefone-bloco {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.subrotulo {
+  margin: 0 0 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neutro-texto-suave);
+}
+
+.endereco-texto {
+  font-style: normal;
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 30ch;
+  color: var(--cor-escuro);
+}
+
+.telefone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: clamp(1.08rem, 2vw, 1.25rem);
+  font-weight: 700;
+  color: var(--cor-escuro);
+  text-decoration: none;
+  border-bottom: 2px solid var(--cor-destaque);
+  padding-bottom: 0.1rem;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s var(--curva);
+}
+
+.telefone-icone {
+  flex-shrink: 0;
+  color: var(--cor-destaque);
+}
+
+.telefone-link:hover {
+  opacity: 0.8;
+}
+
+.telefone-link:active {
+  transform: scale(0.97);
+}
+
+.bloco-info-acao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.4rem;
+  margin-top: 2rem;
+}
+
+.lista-horarios {
+  margin: 0;
+  border-top: 1px solid var(--neutro-borda);
+}
+
+.linha-horario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--neutro-borda);
+}
+
+.horario-dia {
+  font-weight: 700;
+  color: var(--cor-escuro);
+}
+
+.horario-valor {
+  margin: 0;
+  color: var(--neutro-texto-suave);
+}
+
+/* Foto maior da fachada do salão dentro de "Como chegar" */
+.fachada-figura {
+  margin: 2.5rem 0 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--neutro-borda);
+  background-color: var(--neutro-branco);
+}
+
+.fachada-figura img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================================
+   6. Pedir horário
+   ========================================================= */
+.secao-agendar {
+  background-color: var(--cor-escuro);
+  color: var(--cor-claro);
+  padding-block: 4.5rem 5rem;
+}
+
+.agendar-grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.agendar-descricao {
+  margin: 0;
+  max-width: 30ch;
+  font-size: 1.05rem;
+  color: var(--neutro-sobre-escuro-suave);
+}
+
+.agendar-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.fieldset-limpo {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.campo-rotulo {
+  padding: 0;
+  margin-bottom: 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--cor-claro);
+}
+
+.campo-texto {
+  width: 100%;
+  min-height: 98px;
+  padding: 0.95rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background-color: var(--neutro-branco);
+  color: var(--cor-escuro);
+  font-size: 1rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.campo-texto::placeholder {
+  color: #556270;
+}
+
+.campo-com-erro {
+  border-color: var(--cor-destaque);
+}
+
+.campo-erro {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cor-claro);
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--cor-destaque);
+}
+
+.botoes-escolha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.chip-escolha {
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1.5px solid var(--neutro-borda-escuro);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--cor-claro);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s var(--curva), opacity 0.18s ease,
+    background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.chip-escolha:hover {
+  border-color: var(--cor-claro);
+}
+
+.chip-escolha:active {
+  transform: scale(0.96);
+}
+
+.chip-escolha.ativo {
+  background-color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--neutro-tinta-destaque);
+  font-weight: 700;
+}
+
+.previa-mensagem {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--cor-destaque);
+  background-color: rgba(238, 241, 244, 0.08);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--cor-claro);
+}
+
+.previa-rotulo {
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+
+.agendar-acao {
+  padding-top: 0.25rem;
+}
+
+/* =========================================================
+   7. Rodapé
+   ========================================================= */
+.rodape {
+  background-color: var(--cor-claro);
+  border-top: 1px solid var(--neutro-borda);
+  padding-block: 1.75rem 2rem;
+}
+
+.rodape-interno {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rodape-nome {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-escuro);
+}
+
+.rodape-cidade {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--neutro-texto-suave);
+}
+
+/* =========================================================
+   Botão flutuante de WhatsApp (apenas no celular)
+   ========================================================= */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.1rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.75rem 1.2rem;
+  border: 2px solid var(--cor-escuro);
+  border-radius: 999px;
+  background-color: var(--cor-destaque);
+  color: var(--neutro-tinta-destaque);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  pointer-events: none;
+  transition: opacity 0.28s var(--curva), transform 0.28s var(--curva);
+}
+
+.whatsapp-flutuante.visivel {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.whatsapp-flutuante:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   Tablet (>= 768px)
+   ========================================================= */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 2.25rem;
+  }
+
+  .marca {
+    font-size: 1.12rem;
+  }
+
+  .nav-link-secundario {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding-block: 4.25rem 5.25rem;
+  }
+
+  .hero-grade {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: 2.25rem;
+  }
+
+  .hero-grade-sem-foto {
+    grid-template-columns: minmax(0, 1.4fr) auto;
+  }
+
+  .hero-midia {
+    width: 100%;
+    max-width: 340px;
+    margin-inline: 0 0 0 auto;
+    padding: 0 16px 16px 24px;
+  }
+
+  .hero-moldura-fundo {
+    inset: 16px -16px -16px 16px;
+  }
+
+  .hero-selo {
+    left: -24px;
+    bottom: 24px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .hero-selo-nota {
+    font-size: 2.2rem;
+  }
+
+  .secao {
+    padding-block: 5.5rem;
+  }
+
+  .lista-servicos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Endereço e telefone lado a lado no tablet e desktop */
+  .endereco-telefone-bloco {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .fachada-figura img {
+    aspect-ratio: 16 / 9;
+    max-height: 460px;
+  }
+
+  /* Grade assimétrica padrão para 3+ fotos */
+  .galeria-grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .galeria-item-1 {
+    grid-column: span 7;
+  }
+
+  .galeria-item-2 {
+    grid-column: span 5;
+  }
+
+  .galeria-item-3 {
+    grid-column: span 5;
+  }
+
+  .galeria-item-4 {
+    grid-column: span 7;
+  }
+
+  /* Composição editorial para exatamente 2 fotos (unha-marrom + unha-nude) */
+  .galeria-grade-2 {
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .galeria-grade-2 .galeria-item-1 img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .galeria-grade-2 .galeria-item-2 {
+    margin-top: 2rem;
+  }
+
+  .galeria-grade-2 .galeria-item-2 img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .botao-largo {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .rodape-interno {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Botão flutuante restrito ao celular */
+  .whatsapp-flutuante {
+    display: none;
+  }
+}
+
+/* =========================================================
+   Desktop (>= 1024px)
+   ========================================================= */
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 2.5rem;
+  }
+
+  .hero {
+    padding-block: 4.75rem 6rem;
+  }
+
+  .hero-grade {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: 3.5rem;
+  }
+
+  .hero-midia {
+    max-width: 440px;
+    padding: 0 18px 18px 34px;
+  }
+
+  .hero-moldura-fundo {
+    inset: 18px -18px -18px 18px;
+    border-radius: 28px;
+  }
+
+  .hero-foto-caixa {
+    border-radius: 28px;
+  }
+
+  .hero-selo {
+    left: -34px;
+    bottom: 28px;
+    width: 130px;
+    height: 130px;
+    padding: 0.8rem;
+  }
+
+  .hero-selo-nota {
+    font-size: 2.5rem;
+  }
+
+  .hero-selo-texto {
+    font-size: 0.8rem;
+  }
+
+  .secao {
+    padding-block: 6.5rem;
+  }
+
+  .grade-editorial {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .rotulo-secao {
+    padding-top: 0.45rem;
+  }
+
+  .galeria-grade-2 {
+    gap: 2rem;
+  }
+
+  .galeria-grade-2 .galeria-item-2 {
+    margin-top: 2.5rem;
+  }
+
+  .como-chegar-grade {
+    gap: 2.5rem;
+  }
+
+  .secao-agendar {
+    padding-block: 6rem;
+  }
+
+  .agendar-grade {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 4.5rem;
+    align-items: start;
+  }
+}
+
+/* =========================================================
+   Respeito a prefers-reduced-motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .linha-texto,
+  .entrada-item,
+  .entrada-foto,
+  .entrada-selo,
+  .revelar,
+  .revelar.revelar-oculto {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .faixa-trilho {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .botao,
+  .chip-escolha,
+  .nav-link,
+  .link-textual,
+  .link-servico,
+  .servico-seta,
+  .telefone-link,
+  .whatsapp-flutuante {
+    transition: none !important;
+  }
+}
